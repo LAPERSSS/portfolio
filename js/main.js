@@ -1,27 +1,29 @@
 // =========================================================
 // Lanang Arif Prabowo — Portfolio scripts
-// 0. Shared layout (navbar + footer, written ONCE here)
-// 1. Mobile menu  3. Scroll reveal  4. Pixel pets  5. Settings gear
 // Loaded with <script defer> in the <head> of every page.
+//
+// With Swup, only <main id="swup"> is swapped when you change page.
+// The navbar and footer stay, and this file runs ONCE. So:
+//   - things that stay (navbar, menu)      -> set up once, below
+//   - things inside <main> (reveal, pets)  -> set up in initPage(),
+//     which runs on first load AND after every Swup page change
 // =========================================================
 
 // Tells the CSS that JavaScript is running (so hidden "reveal" items
 // stay visible if JS is ever turned off)
 document.documentElement.classList.add('js');
 
-// ---------- 0. SHARED LAYOUT ----------
+// ---------- 1. SHARED LAYOUT (navbar + footer, written once) ----------
 // To add, rename or remove a page, edit ONLY this list.
-// "id" must match <body data-page="..."> on that page.
+// "id" must match data-page="..." on that page's <main id="swup">.
 const pages = [
-  { id: 'home',       href: 'index.html',      label: '🏠 Home' },
-  { id: 'projects',   href: 'projects.html',   label: '🛠️ Projects' },
-  { id: 'experience', href: 'experience.html', label: '📚 Experience' }
+  { id: 'home',       href: 'index.html',      icon: '🏠', name: 'Home' },
+  { id: 'projects',   href: 'projects.html',   icon: '🛠️', name: 'Projects' },
+  { id: 'experience', href: 'experience.html', icon: '📚', name: 'Experience' }
 ];
 
-const currentPage = document.body.dataset.page;
-
 const menuHTML = pages.map(p => `
-  <li><a href="${p.href}" ${p.id === currentPage ? 'aria-current="page"' : ''}>${p.label}</a></li>`
+  <li><a href="${p.href}" data-id="${p.id}">${p.icon} ${p.name}</a></li>`
 ).join('');
 
 document.getElementById('site-header').innerHTML = `
@@ -35,12 +37,29 @@ document.getElementById('site-header').innerHTML = `
     </nav>
   </header>`;
 
+// Transition overlay: 4 soft-red rows that wipe across like stairs,
+// with two "intermission" cards in the middle
+document.body.insertAdjacentHTML('beforeend', `
+  <div class="wipe" aria-hidden="true">
+    <div class="wipe-rows"><span></span><span></span><span></span><span></span></div>
+    <div class="wipe-content">
+      <div class="wipe-item">
+        <div class="wipe-text"><strong>Hello</strong><small>Lanang Arif Prabowo</small></div>
+        <div class="wipe-card">👋</div>
+      </div>
+      <div class="wipe-item">
+        <div class="wipe-text"><strong class="wipe-title">Projects</strong><small>Opening page</small></div>
+        <div class="wipe-card wipe-icon">🛠️</div>
+      </div>
+    </div>
+  </div>`);
+
 document.getElementById('site-footer').innerHTML = `
   <footer>
-    <p>© ${new Date().getFullYear()} Lanang Arif Prabowo · Built with JavaScript</p>
+    <p>© ${new Date().getFullYear()} Lanang Arif Prabowo · Built with HTML, CSS &amp; JavaScript</p>
   </footer>`;
 
-// ---------- 1. MOBILE MENU ----------
+// ---------- 2. MOBILE MENU (set up once) ----------
 const menuToggle = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
 
@@ -54,8 +73,6 @@ function setMenu(open) {
 menuToggle.addEventListener('click', () => {
   setMenu(!navLinks.classList.contains('open'));
 });
-
-// close the menu after tapping a link, or pressing Escape
 navLinks.querySelectorAll('a').forEach(link => {
   link.addEventListener('click', () => setMenu(false));
 });
@@ -63,9 +80,17 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') setMenu(false);
 });
 
-// (2. Active page highlight: done above, aria-current="page" in the menu)
+// ---------- 3. ACTIVE MENU LINK ----------
+// Reads data-page from the current <main id="swup">
+function setActiveLink() {
+  const current = document.getElementById('swup').dataset.page;
+  navLinks.querySelectorAll('a').forEach(a => {
+    if (a.dataset.id === current) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+}
 
-// ---------- 3. SCROLL REVEAL ----------
+// ---------- 4. SCROLL REVEAL ----------
 const revealObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -75,9 +100,11 @@ const revealObserver = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.15 });
 
-document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+function initReveal() {
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => revealObserver.observe(el));
+}
 
-// ---------- 4. PIXEL PETS ----------
+// ---------- 5. PIXEL PETS (home page only) ----------
 // Each sprite is a grid of letters; each letter is one pixel colour
 const colors = { k: '#111', o: '#f08a3c', w: '#fff', y: '#fbbf24', r: '#e5484d', d: '#8a5a2b', g: '#6cbf5a', n: '#3a7d44' };
 
@@ -108,34 +135,83 @@ const walkers = [
   ['turtle', 60, -20, 'left']
 ];
 
-// pets only live on the home page, so check the box exists first
-const petsBox = document.getElementById('pets');
-if (petsBox) {
+function initPets() {
+  const petsBox = document.getElementById('pets');
+  if (!petsBox) return;   // not on the home page
   petsBox.innerHTML =
     walkers.map(([name, dur, delay, dir]) => drawSprite(sprites[name], dir, dur, delay)).join('');
 }
 
-// ---------- 5. SETTINGS GEAR (pets on/off, remembered) ----------
-const gear = document.getElementById('gear');
-const panel = document.getElementById('panel');
-const petsOn = document.getElementById('pets-on');
+// ---------- 6. SETTINGS GEAR (home page only, pets on/off, remembered) ----------
+function initGear() {
+  const gear = document.getElementById('gear');
+  if (!gear) return;      // not on the home page
+  const panel = document.getElementById('panel');
+  const petsOn = document.getElementById('pets-on');
 
-if (gear) {   // the gear is only on the home page
   gear.addEventListener('click', () => {
     const open = panel.classList.toggle('open');
     gear.setAttribute('aria-expanded', open);
   });
 
   // (try/catch: some browsers block localStorage in private mode)
-  let savedPets = null;
-  try { savedPets = localStorage.getItem('pets'); } catch (e) {}
-  if (savedPets === 'off') {
-    petsOn.checked = false;
-    document.body.classList.add('no-pets');
-  }
+  let saved = null;
+  try { saved = localStorage.getItem('pets'); } catch (e) {}
+  petsOn.checked = saved !== 'off';
+  document.body.classList.toggle('no-pets', saved === 'off');
 
   petsOn.addEventListener('change', () => {
     document.body.classList.toggle('no-pets', !petsOn.checked);
     try { localStorage.setItem('pets', petsOn.checked ? 'on' : 'off'); } catch (e) {}
   });
+}
+
+// ---------- 7. RUN EVERYTHING THAT LIVES INSIDE <main> ----------
+function initPage() {
+  setActiveLink();
+  initReveal();
+  initPets();
+  initGear();
+}
+initPage();   // first load
+
+// ---------- 8. SWUP PAGE TRANSITIONS ----------
+// If the Swup script didn't load (offline, CDN down), window.Swup is missing
+// and the links simply work as normal page loads.
+const wipe = document.querySelector('.wipe');
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+const ROWS_TIME = 470;   // 0.32s per row + 3 × 50ms stagger (matches the CSS)
+
+// 1) rows slide in from the left and cover the screen
+async function coverScreen(url) {
+  const file = new URL(url, location.href).pathname.split('/').pop() || 'index.html';
+  const page = pages.find(p => p.href === file) || pages[0];
+  wipe.querySelector('.wipe-title').textContent = page.name;
+  wipe.querySelector('.wipe-icon').textContent = page.icon;
+
+  wipe.classList.add('on');
+  void wipe.offsetWidth;          // let the browser "see" the start position first
+  wipe.classList.add('in');
+  await wait(ROWS_TIME + 100);    // + a short hold to read the cards
+}
+
+// 2) rows keep sliding to the right and reveal the new page
+async function uncoverScreen() {
+  wipe.classList.add('out');
+  await wait(ROWS_TIME);
+  wipe.className = 'wipe';        // reset for next time
+}
+
+if (window.Swup) {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const swup = new Swup({ containers: ['#swup'], animationSelector: false });
+
+  if (!reduceMotion) {
+    // replace Swup's default "wait for CSS" steps with our overlay
+    swup.hooks.replace('animation:out:await', visit => coverScreen(visit.to.url));
+    swup.hooks.replace('animation:in:await', uncoverScreen);
+  }
+
+  swup.hooks.on('visit:start', () => setMenu(false));  // close mobile menu
+  swup.hooks.on('page:view', initPage);                // new page is in: set it up
 }

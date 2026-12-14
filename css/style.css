@@ -428,6 +428,75 @@ footer p { margin: 0; font-size: 0.9rem; }
 }
 .js .reveal.visible { opacity: 1; transform: none; }
 
+/* PAGE TRANSITION (Swup): stair-step wipe in soft red
+   .on = visible, .in = rows cover the screen, .out = rows leave to the right */
+.wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  visibility: hidden;
+  pointer-events: none;
+}
+.wipe.on { visibility: visible; pointer-events: auto; }
+
+.wipe-rows {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+}
+.wipe-rows span {
+  background: var(--accent);
+  box-shadow: 8px 8px 0 #1b1214;          /* dark edge on each "step" */
+  transform: translateX(-101%);
+  transition: transform 0.32s cubic-bezier(0.7, 0, 0.3, 1);
+}
+/* stagger: each row starts 50ms after the one above */
+.wipe-rows span:nth-child(2) { transition-delay: 0.05s; }
+.wipe-rows span:nth-child(3) { transition-delay: 0.10s; }
+.wipe-rows span:nth-child(4) { transition-delay: 0.15s; }
+.wipe:not(.on) .wipe-rows span { transition: none; }   /* snap back when hidden */
+.wipe.in .wipe-rows span  { transform: translateX(0); }
+.wipe.out .wipe-rows span { transform: translateX(101%); }
+
+/* the two title + icon cards in the middle */
+.wipe-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-content: center;
+  gap: 2.5rem 4rem;
+  padding: 1.5rem;
+  color: #1b1214;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.12s, transform 0.12s;
+}
+.wipe.in .wipe-content {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.2s 0.3s, transform 0.2s 0.3s;   /* appears once covered */
+}
+.wipe.out .wipe-content { opacity: 0; transition: opacity 0.1s; }
+
+.wipe-item { display: flex; align-items: center; gap: 2.5rem; }
+.wipe-text { text-align: center; }
+.wipe-text strong { display: block; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; line-height: 1.1; }
+.wipe-text small { font-size: 1.05rem; font-weight: 600; }
+.wipe-card {
+  display: grid;
+  place-items: center;
+  width: clamp(96px, 12vw, 150px);
+  aspect-ratio: 1;
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  background: #fff;
+  border: 5px solid #1b1214;
+  border-bottom-width: 12px;               /* chunky bottom shadow */
+  border-radius: 10px;
+}
+
 @keyframes float { 50% { transform: translateY(-14px); } }
 @keyframes wave {
   0%, 60%, 100% { transform: rotate(0); }
@@ -490,6 +559,8 @@ footer p { margin: 0; font-size: 0.9rem; }
     transform: translateX(-50%);
   }
   .tl-card { box-shadow: 6px 6px 0 #000; }
+  .wipe-item { gap: 1.25rem; }
+  .wipe-text { min-width: 10.5rem; }
 }
 
 @media (max-width: 480px) {
