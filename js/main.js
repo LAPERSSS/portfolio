@@ -37,7 +37,7 @@ document.getElementById('site-header').innerHTML = `
 
 document.getElementById('site-footer').innerHTML = `
   <footer>
-    <p>© ${new Date().getFullYear()} Lanang Arif Prabowo · Built with HTML, CSS &amp; JavaScript</p>
+    <p>© ${new Date().getFullYear()} Lanang Arif Prabowo · Built with JavaScript</p>
   </footer>`;
 
 // ---------- 1. MOBILE MENU ----------
