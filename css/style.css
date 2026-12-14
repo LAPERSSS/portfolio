@@ -158,11 +158,35 @@ section {
 
 .wave { display: inline-block; transform-origin: 70% 70%; animation: wave 2.5s infinite; }
 
-.planet {
-  width: 100%;
-  max-width: 380px;
-  margin-inline: auto;
-  animation: float 6s ease-in-out infinite;
+.photo-frame {
+  
+width: 100%;
+  
+max-width: 340px;
+  
+aspect-ratio: 1 / 1;              /* perfect square -> circle */
+  
+margin-inline: auto;
+  
+border-radius: 50%;
+  
+border: 6px solid var(--accent);  /* yellow ring */
+  
+box-shadow: 10px 10px 0 #000;     /* chunky offset shadow, like the buttons */
+  
+overflow: hidden;
+  
+animation: float 6s ease-in-out infinite;
+}
+.profile-photo {
+  
+width: 100%;
+  
+height: 100%;
+  
+object-fit: cover;                /* fill the circle without stretching */
+  
+object-position: center 20%;      /* keep the face in view; adjust if needed */
 }
 
 /* pixel pets walking along the bottom of the hero */
