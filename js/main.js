@@ -56,7 +56,7 @@ document.body.insertAdjacentHTML('beforeend', `
 
 document.getElementById('site-footer').innerHTML = `
   <footer>
-    <p>© ${new Date().getFullYear()} Lanang Arif Prabowo · Built with HTML, CSS &amp; JavaScript</p>
+    <p>© ${new Date().getFullYear()} Lanang Arif Prabowo</p>
   </footer>`;
 
 // ---------- 2. MOBILE MENU (set up once) ----------
