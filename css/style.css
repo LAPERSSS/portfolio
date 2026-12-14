@@ -1,7 +1,7 @@
 /* =========================================================
    Lanang Arif Prabowo — Portfolio
    1. Variables  2. Reset & base  3. Buttons  4. Navbar
-   5. Hero, photo & pets  6. Sections & cards  7. Skills  8. Gear
+   5. Hero, photo & pets  6. Sections & cards  7. Contact row  8. Gear
    9. Animations  10. Responsive
    (The font is loaded in index.html with <link>, faster than @import)
    ========================================================= */
@@ -226,22 +226,6 @@ body.no-pets .pets { display: none; }
 .date { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.25rem; }
 .tech { font-size: 0.85rem; color: var(--accent); font-weight: 600; }
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 1rem;
-  margin-top: 2rem;
-}
-.stat {
-  background: var(--surface);
-  border: 2px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1.25rem;
-  box-shadow: 0 6px 0 var(--shadow);
-}
-.stat strong { display: block; font-size: 2rem; color: var(--accent); }
-.stat span { color: var(--text-muted); font-size: 0.9rem; }
-
 /* Projects: photo + title cards, always 2 columns (1 on phones) */
 .project-grid {
   display: grid;
@@ -383,36 +367,16 @@ body.no-pets .pets { display: none; }
 .tl-card .tl-date { margin: 0; color: #1a1a1a; font-size: 1.05rem; }
 .tl-card a { color: #c53030; font-weight: 600; }   /* darker red: readable on white */
 
-/* 7. SKILLS */
-.skill-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.5rem;
+/* 7. CONTACT ROW (home page, under the hero buttons) */
+.contact-row {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.75rem;
 }
-.skill-group {
-  background: var(--surface);
-  border: 2px solid var(--line);
-  border-radius: 16px;
-  padding: 1.5rem;
-  box-shadow: 0 6px 0 var(--shadow);
-}
-.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin-top: 0.75rem; }
-.chips li {
-  padding: 0.3rem 0.75rem;
-  border: 1px solid #3a3a3a;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  color: var(--text);
-}
-
-.sub-title { margin-top: 3rem; }
-.courses { list-style: none; color: var(--text-muted); }
-.courses li { padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
-.courses span { display: inline-block; min-width: 90px; color: var(--accent); font-weight: 600; }
-
-#contact { text-align: center; }
-#contact h2::after { margin-inline: auto; }
-#contact .hero-buttons { justify-content: center; }
+.contact-row a { color: var(--text-muted); font-weight: 600; overflow-wrap: anywhere; }
+.contact-row a:hover { color: var(--accent); }
 
 footer {
   text-align: center;

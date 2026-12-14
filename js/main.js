@@ -15,9 +15,7 @@ document.documentElement.classList.add('js');
 const pages = [
   { id: 'home',       href: 'index.html',      label: '🏠 Home' },
   { id: 'projects',   href: 'projects.html',   label: '🛠️ Projects' },
-  { id: 'experience', href: 'experience.html', label: '📚 Experience' },
-  { id: 'skills',     href: 'skills.html',     label: '⚡ Skills' },
-  { id: 'contact',    href: 'contact.html',    label: '✉️ Contact' }
+  { id: 'experience', href: 'experience.html', label: '📚 Experience' }
 ];
 
 const currentPage = document.body.dataset.page;
