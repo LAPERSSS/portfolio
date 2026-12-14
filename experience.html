@@ -22,27 +22,50 @@
 
   <main>
 
-    <!-- EXPERIENCE -->
+    <!-- EXPERIENCE: vertical timeline -->
     <section class="page" id="experience">
-      <h2 class="reveal">Experience</h2>
+      <h2 class="title-mark reveal"><span aria-hidden="true">💼</span> My Experience</h2>
 
-      <article class="reveal">
-        <p class="date">December 2025 · Publication</p>
-        <h3>JSiL: Jurnal Sistem Informasi, Vol. 13, No. 1</h3>
-        <p><em>Analisis Kemudahan Penggunaan (Ease of Use) Fitur Checkout pada Aplikasi Klik Indogrosir Menggunakan Metode Usability Metric for User Experience</em></p>
-        <p>Co-authored a usability study of an e-commerce checkout flow using UMUX (70 respondents); it scored 80.00, grade B.</p>
-        <a href="https://doi.org/10.30656/gndsnb45" target="_blank" rel="noopener">📄 Read the paper</a>
-      </article>
+      <!--
+        HOW TO ADD AN ITEM: copy one <li class="tl-item">…</li> block.
+        Items alternate right / left by themselves. Change the icon emoji too
+        (💼 work, 🎓 education, 📄 publication).
+      -->
+      <ol class="timeline">
 
-      <article class="reveal">
-        <p class="date">February 2026 – Present · Organization</p>
-        <h3>Expert Staff, Visual Communication Design (DKV) · Screenshot Ilkom UNNES</h3>
-        <ul>
-          <li>Designed national and religious holiday greeting posters for the organization's Instagram feed.</li>
-          <li>Designed the cover and layouts of the organization's e-magazine in a 6-person team.</li>
-        </ul>
-        <!-- TODO (optional): add a poster or e-magazine image in assets/images/ -->
-      </article>
+        <li class="tl-item reveal">
+          <span class="tl-icon" aria-hidden="true">💼</span>
+          <article class="tl-card">
+            <h3>Expert Staff, Visual Communication Design (DKV)</h3>
+            <p class="tl-org">Screenshot Ilkom UNNES</p>
+            <p>Designed national and religious holiday greeting posters for the organization's Instagram feed,
+               and the cover and layouts of the organization's e-magazine in a 6-person team.</p>
+            <p class="tl-date">February 2026 – Present</p>
+          </article>
+        </li>
+
+        <li class="tl-item reveal">
+          <span class="tl-icon" aria-hidden="true">📄</span>
+          <article class="tl-card">
+            <h3>Co-author, Journal Publication</h3>
+            <p class="tl-org">JSiL: Jurnal Sistem Informasi, Vol. 13, No. 1</p>
+            <p>Usability study of the Klik Indogrosir checkout flow using UMUX (70 respondents); it scored 80.00, grade B.
+               <a href="https://doi.org/10.30656/gndsnb45" target="_blank" rel="noopener">Read the paper</a></p>
+            <p class="tl-date">December 2025</p>
+          </article>
+        </li>
+
+        <li class="tl-item reveal">
+          <span class="tl-icon" aria-hidden="true">🎓</span>
+          <article class="tl-card">
+            <h3>Bachelor's Degree in Informatics Engineering</h3>
+            <p class="tl-org">Universitas Negeri Semarang</p>
+            <p>GPA 3.79/4.00. Expected graduation: 2028.</p>
+            <p class="tl-date">August 2024 – Present</p>
+          </article>
+        </li>
+
+      </ol>
     </section>
 
   </main>
