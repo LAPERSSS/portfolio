@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lanang Arif Prabowo | Portfolio</title>
+  <meta name="claude:search" content="A dark personal portfolio website for an Informatics Engineering student, with a yellow accent, chunky buttons, a floating orange planet and pixel-art pets walking along the hero. It shows web and machine learning projects, a journal publication, organization experience, skills and contact links. Also called a developer portfolio or personal site.">
+  <meta name="description" content="Portfolio of Lanang Arif Prabowo, Informatics Engineering student at Universitas Negeri Semarang. Web development and machine learning projects.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 1. HEADER: logo + navigation menu -->
+  <header class="navbar">
+    <a href="#home" class="logo">Lanang<span>.</span></a>
+
+    <!-- Hamburger button: only visible on small screens -->
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">👋 About</a></li>
+        <li><a href="#projects">🛠️ Projects</a></li>
+        <li><a href="#experience">📚 Experience</a></li>
+        <li><a href="#skills">⚡ Skills</a></li>
+        <li><a href="#contact">✉️ Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- 2. HERO -->
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <p class="greeting">Hi, I'm <span class="wave">👋</span></p>
+        <h1>Lanang Arif Prabowo</h1>
+        <h2>Informatics Engineering Student · Software Engineering &amp; Machine Learning</h2>
+        <p>I build database-driven web applications and applied machine learning projects.
+           Looking for a 2027 internship.</p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">🚀 See My Projects</a>
+          <a href="#contact" class="btn btn-secondary">✉️ Contact Me</a>
+        </div>
+      </div>
+
+      <!-- Decorative planet (pure SVG, no image file needed) -->
+      <svg class="planet" viewBox="0 0 400 440" aria-hidden="true">
+        <defs>
+          <radialGradient id="pg" cx="35%" cy="30%" r="75%">
+            <stop offset="0" stop-color="#ffc999"/><stop offset=".6" stop-color="#f9a66c"/><stop offset="1" stop-color="#e07a3a"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="200" cy="220" rx="170" ry="205" fill="url(#pg)"/>
+        <ellipse cx="135" cy="120" rx="48" ry="66" fill="#ffd9b8" opacity=".55" transform="rotate(28 135 120)"/>
+        <g fill="#e48548">
+          <ellipse cx="270" cy="110" rx="7" ry="10"/><ellipse cx="300" cy="230" rx="9" ry="13"/><ellipse cx="110" cy="290" rx="8" ry="12"/>
+          <ellipse cx="190" cy="170" rx="5" ry="8"/><ellipse cx="250" cy="330" rx="10" ry="13"/><ellipse cx="160" cy="370" rx="7" ry="9"/>
+        </g>
+      </svg>
+
+      <!-- Pixel pets walk here (drawn by js/main.js) -->
+      <div class="pets" id="pets" aria-hidden="true"></div>
+    </section>
+
+    <!-- 3. ABOUT -->
+    <section id="about" class="reveal">
+      <h2>About Me</h2>
+      <p>Informatics Engineering student at Universitas Negeri Semarang with hands-on experience building
+         database-driven web applications and applied machine learning projects, plus a co-authored journal publication.</p>
+      <!-- TODO: write 2–3 sentences in your own words: what you enjoy building and why -->
+      <!-- TODO (optional): add your photo, e.g. <img src="assets/images/me.jpg" alt="Lanang Arif Prabowo"> -->
+
+      <div class="stats">
+        <div class="stat"><strong>3.79</strong><span>GPA / 4.00</span></div>
+        <div class="stat"><strong>2</strong><span>team projects</span></div>
+        <div class="stat"><strong>1</strong><span>journal paper</span></div>
+        <div class="stat"><strong>2028</strong><span>expected graduation</span></div>
+      </div>
+    </section>
+
+    <!-- 4. PROJECTS -->
+    <section id="projects">
+      <h2 class="reveal">Projects</h2>
+
+      <article class="project-card reveal">
+        <!-- TODO: add a screenshot, e.g. <img src="assets/images/inventaris.png" alt="Inventaris Hima Ilkom dashboard"> -->
+        <p class="date">November 2026</p>
+        <h3>Inventaris Hima Ilkom</h3>
+        <p class="tech">PHP · MySQL · HTML · CSS</p>
+        <p>A web-based inventory system for Hima Ilkom UNNES, built in a 4-person team to replace manual spreadsheet records.</p>
+        <ul>
+          <li>Designed a 13-table MySQL database with transactions to keep stock consistent across loans.</li>
+          <li>Implemented role-based access for three user levels plus a public loan-request catalog.</li>
+        </ul>
+        <!-- TODO: add "My role:" — which parts YOU built -->
+        <div class="card-links">
+          <a href="https://inventarishimailkom.rf.gd" target="_blank" rel="noopener">🌐 Live Site</a>
+          <a href="https://github.com/LAPERSSS" target="_blank" rel="noopener">💻 GitHub</a> <!-- TODO: link the exact repo -->
+        </div>
+      </article>
+
+      <article class="project-card reveal">
+        <!-- TODO: add a screenshot, e.g. <img src="assets/images/food-health-check.png" alt="Food Health Check app"> -->
+        <p class="date">November 2025</p>
+        <h3>Food Health Check</h3>
+        <p class="tech">Python · scikit-learn · Pandas · NumPy · Streamlit</p>
+        <p>A Streamlit app, built in a 3-person team, that predicts how healthy a combination of ingredients is.</p>
+        <ul>
+          <li>Trained a Random Forest classifier (300 trees) on 7 nutrient features from 1,204 labeled Open Food Facts products, reaching ~89% accuracy under 5-fold cross-validation.</li>
+          <li>Users combine ingredients from a 9,000+ item USDA database to get a health prediction; demonstrated to a local food business.</li>
+        </ul>
+        <!-- TODO: add "My role:" — which parts YOU built -->
+        <div class="card-links">
+          <a href="https://github.com/LAPERSSS" target="_blank" rel="noopener">💻 GitHub</a> <!-- TODO: link the exact repo -->
+          <!-- TODO: add the Kompasiana article link: <a href="PASTE-LINK" target="_blank" rel="noopener">📰 Kompasiana</a> -->
+        </div>
+      </article>
+    </section>
+
+    <!-- 5. EXPERIENCE -->
+    <section id="experience">
+      <h2 class="reveal">Experience</h2>
+
+      <article class="reveal">
+        <p class="date">December 2025 · Publication</p>
+        <h3>JSiL: Jurnal Sistem Informasi, Vol. 13, No. 1</h3>
+        <p><em>Analisis Kemudahan Penggunaan (Ease of Use) Fitur Checkout pada Aplikasi Klik Indogrosir Menggunakan Metode Usability Metric for User Experience</em></p>
+        <p>Co-authored a usability study of an e-commerce checkout flow using UMUX (70 respondents); it scored 80.00, grade B.</p>
+        <a href="https://doi.org/10.30656/gndsnb45" target="_blank" rel="noopener">📄 Read the paper</a>
+      </article>
+
+      <article class="reveal">
+        <p class="date">February 2026 – Present · Organization</p>
+        <h3>Expert Staff, Visual Communication Design (DKV) · Screenshot Ilkom UNNES</h3>
+        <ul>
+          <li>Designed national and religious holiday greeting posters for the organization's Instagram feed.</li>
+          <li>Designed the cover and layouts of the organization's e-magazine in a 6-person team.</li>
+        </ul>
+        <!-- TODO (optional): add a poster or e-magazine image in assets/images/ -->
+      </article>
+    </section>
+
+    <!-- 6. SKILLS -->
+    <section id="skills">
+      <h2 class="reveal">Skills</h2>
+      <div class="skill-grid">
+        <div class="skill-group reveal">
+          <h3>💬 Languages</h3>
+          <ul class="chips"><li>Python</li><li>JavaScript</li><li>PHP</li><li>Go</li><li>SQL</li><li>HTML</li><li>CSS</li></ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3>🤖 Machine Learning</h3>
+          <ul class="chips"><li>scikit-learn</li><li>Pandas</li><li>NumPy</li><li>Streamlit</li></ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3>🗄️ Web &amp; Database</h3>
+          <ul class="chips"><li>MySQL</li><li>Relational database design</li><li>User authentication</li><li>Role-based access control</li></ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3>🎨 Tools &amp; Design</h3>
+          <ul class="chips"><li>Git</li><li>GitHub</li><li>VS Code</li><li>XAMPP</li><li>Graphic design</li><li>Editorial layout</li></ul>
+        </div>
+      </div>
+
+      <h3 class="sub-title reveal">Courses &amp; Certificates</h3>
+      <ul class="courses reveal">
+        <li><span>Mar 2025</span> Belajar Dasar Structured Query Language (SQL) · Dicoding</li>
+        <li><span>Mar 2025</span> HCIA-AI V3.5 Course Competition · Huawei Talent Online</li>
+        <li><span>Mar 2025</span> AI Basic: Overview of AI (CRA Training Program) · Huawei Talent Online</li>
+      </ul>
+    </section>
+
+    <!-- 7. CONTACT -->
+    <section id="contact" class="reveal">
+      <h2>Let's Talk</h2>
+      <p>Open to software engineering and machine learning internship opportunities in 2027. Based in Semarang, Indonesia.</p>
+      <div class="hero-buttons">
+        <a href="mailto:lanangariev@students.unnes.ac.id" class="btn btn-primary">✉️ Email Me</a>
+        <a href="https://github.com/LAPERSSS" target="_blank" rel="noopener" class="btn btn-secondary">💻 GitHub</a>
+        <!-- TODO (optional): add a CV download button: put cv.pdf in assets/ and use href="assets/cv.pdf" -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 8. FOOTER -->
+  <footer>
+    <p>© 2026 Lanang Arif Prabowo · Built with HTML, CSS &amp; JavaScript</p>
+  </footer>
+
+  <!-- Settings gear: turns the pixel pets on/off -->
+  <button class="gear" id="gear" aria-label="Settings" aria-expanded="false" aria-controls="panel">⚙️</button>
+  <div class="panel" id="panel">
+    <label>Walking pixel pets <input type="checkbox" id="pets-on" checked></label>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
