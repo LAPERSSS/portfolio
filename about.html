@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Lanang Arif Prabowo</title>
+  <meta name="claude:search" content="A dark personal portfolio website for an Informatics Engineering student, with a soft red accent, chunky buttons, a round profile photo and pixel-art pets walking along the home page. Separate pages show web and machine learning projects, a journal publication, organization experience, skills and contact links. Also called a developer portfolio or personal site.">
+  <meta name="description" content="Portfolio of Lanang Arif Prabowo, Informatics Engineering student at Universitas Negeri Semarang. Web development and machine learning projects.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- HEADER: the same on every page. Only aria-current="page" moves. -->
+  <header class="navbar">
+    <a href="index.html" class="logo">Lanang<span>.</span></a>
+
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="about.html" aria-current="page">👋 About</a></li>
+        <li><a href="projects.html">🛠️ Projects</a></li>
+        <li><a href="experience.html">📚 Experience</a></li>
+        <li><a href="skills.html">⚡ Skills</a></li>
+        <li><a href="contact.html">✉️ Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ABOUT -->
+    <section class="page reveal" id="about">
+      <h2>About Me</h2>
+      <p>Informatics Engineering student at Universitas Negeri Semarang with hands-on experience building
+         database-driven web applications and applied machine learning projects, plus a co-authored journal publication.</p>
+      <!-- TODO: write 2–3 sentences in your own words: what you enjoy building and why -->
+      <!-- TODO (optional): add your photo, e.g. <img src="assets/images/me.jpg" alt="Lanang Arif Prabowo"> -->
+
+      <div class="stats">
+        <div class="stat"><strong>3.79</strong><span>GPA / 4.00</span></div>
+        <div class="stat"><strong>2</strong><span>team projects</span></div>
+        <div class="stat"><strong>1</strong><span>journal paper</span></div>
+        <div class="stat"><strong>2028</strong><span>expected graduation</span></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Lanang Arif Prabowo · Built with HTML, CSS &amp; JavaScript</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

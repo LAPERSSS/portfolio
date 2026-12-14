@@ -1,7 +1,7 @@
 /* =========================================================
    Lanang Arif Prabowo — Portfolio
    1. Variables  2. Reset & base  3. Buttons  4. Navbar
-   5. Hero & pets  6. Sections & cards  7. Skills  8. Gear
+   5. Hero, photo & pets  6. Sections & cards  7. Skills  8. Gear
    9. Animations  10. Responsive
    (The font is loaded in index.html with <link>, faster than @import)
    ========================================================= */
@@ -13,7 +13,7 @@
   --line: #2a2a2a;
   --text: #f5f5f5;
   --text-muted: #a3a3a3;
-  --accent: #f87171;
+  --accent: #f87171;     /* soft red */
   --shadow: #000;
   --radius: 12px;
   --max-width: 1100px;
@@ -33,7 +33,11 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
+  min-height: 100vh;
+  display: flex;              /* keeps the footer at the bottom on short pages */
+  flex-direction: column;
 }
+main { flex: 1; }
 
 h1 { font-size: clamp(2.4rem, 6vw, 3.5rem); font-weight: 800; line-height: 1.1; }
 h2 { font-size: 2rem; font-weight: 800; margin-bottom: 1.5rem; }
@@ -95,7 +99,7 @@ section {
   justify-content: space-between;
   align-items: center;
   padding: 0 2rem;
-  background: rgba(18, 18, 18, 0.85);
+  background: rgba(20, 16, 17, 0.85);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
@@ -116,8 +120,12 @@ section {
 }
 .nav-links a:hover { color: var(--accent); text-decoration: none; }
 
-/* active section highlight (class added by main.js) */
-.nav-links a.active { background: var(--accent); color: #111; }
+/* current page highlight: each page marks its own link with aria-current="page" */
+.nav-links a[aria-current="page"] { background: var(--accent); color: #111; }
+.nav-links a[aria-current="page"]:hover { color: #111; }
+
+/* each section page starts with a little breathing room */
+.page { padding-top: 3.5rem; }
 
 /* hamburger: hidden on desktop */
 .menu-toggle {
@@ -158,35 +166,35 @@ section {
 
 .wave { display: inline-block; transform-origin: 70% 70%; animation: wave 2.5s infinite; }
 
+/* round profile photo with accent ring + offset shadow */
 .photo-frame {
-  
-width: 100%;
-  
-max-width: 340px;
-  
-aspect-ratio: 1 / 1;              /* perfect square -> circle */
-  
-margin-inline: auto;
-  
-border-radius: 50%;
-  
-border: 6px solid var(--accent);  /* yellow ring */
-  
-box-shadow: 10px 10px 0 #000;     /* chunky offset shadow, like the buttons */
-  
-overflow: hidden;
-  
-animation: float 6s ease-in-out infinite;
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1;             /* always a square, so the circle stays round */
+  margin-inline: auto;
+  border-radius: 50%;
+  border: 6px solid var(--accent);
+  box-shadow: 10px 10px 0 var(--shadow);
+  background: var(--surface);
+  overflow: hidden;
+  animation: float 6s ease-in-out infinite;
+}
+/* placeholder shown until profile.jpg exists */
+.photo-frame::before {
+  content: "📷";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 3rem;
 }
 .profile-photo {
-  
-width: 100%;
-  
-height: 100%;
-  
-object-fit: cover;                /* fill the circle without stretching */
-  
-object-position: center 20%;      /* keep the face in view; adjust if needed */
+  position: relative;          /* sits on top of the placeholder */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
 }
 
 /* pixel pets walking along the bottom of the hero */
@@ -362,7 +370,7 @@ footer p { margin: 0; font-size: 0.9rem; }
 }
 
 /* 10. RESPONSIVE — tablets and phones */
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .menu-toggle { display: flex; order: 2; }   /* push the hamburger to the right */
   .gear { width: 44px; height: 44px; font-size: 1.1rem; left: 14px; bottom: 14px; }
   .panel { left: 14px; bottom: 72px; }
@@ -386,7 +394,7 @@ footer p { margin: 0; font-size: 0.9rem; }
   .nav-links a { padding: 0.75rem 1rem; border-radius: var(--radius); }
 
   .hero { grid-template-columns: 1fr; text-align: left; padding-top: 2rem; }
-  .planet { max-width: 200px; order: -1; margin: 0; }
+  .photo-frame { max-width: 200px; order: -1; margin: 0; }
 }
 
 @media (max-width: 480px) {

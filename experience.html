@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experience | Lanang Arif Prabowo</title>
+  <meta name="claude:search" content="A dark personal portfolio website for an Informatics Engineering student, with a soft red accent, chunky buttons, a round profile photo and pixel-art pets walking along the home page. Separate pages show web and machine learning projects, a journal publication, organization experience, skills and contact links. Also called a developer portfolio or personal site.">
+  <meta name="description" content="Portfolio of Lanang Arif Prabowo, Informatics Engineering student at Universitas Negeri Semarang. Web development and machine learning projects.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- HEADER: the same on every page. Only aria-current="page" moves. -->
+  <header class="navbar">
+    <a href="index.html" class="logo">Lanang<span>.</span></a>
+
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="about.html">👋 About</a></li>
+        <li><a href="projects.html">🛠️ Projects</a></li>
+        <li><a href="experience.html" aria-current="page">📚 Experience</a></li>
+        <li><a href="skills.html">⚡ Skills</a></li>
+        <li><a href="contact.html">✉️ Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- EXPERIENCE -->
+    <section class="page" id="experience">
+      <h2 class="reveal">Experience</h2>
+
+      <article class="reveal">
+        <p class="date">December 2025 · Publication</p>
+        <h3>JSiL: Jurnal Sistem Informasi, Vol. 13, No. 1</h3>
+        <p><em>Analisis Kemudahan Penggunaan (Ease of Use) Fitur Checkout pada Aplikasi Klik Indogrosir Menggunakan Metode Usability Metric for User Experience</em></p>
+        <p>Co-authored a usability study of an e-commerce checkout flow using UMUX (70 respondents); it scored 80.00, grade B.</p>
+        <a href="https://doi.org/10.30656/gndsnb45" target="_blank" rel="noopener">📄 Read the paper</a>
+      </article>
+
+      <article class="reveal">
+        <p class="date">February 2026 – Present · Organization</p>
+        <h3>Expert Staff, Visual Communication Design (DKV) · Screenshot Ilkom UNNES</h3>
+        <ul>
+          <li>Designed national and religious holiday greeting posters for the organization's Instagram feed.</li>
+          <li>Designed the cover and layouts of the organization's e-magazine in a 6-person team.</li>
+        </ul>
+        <!-- TODO (optional): add a poster or e-magazine image in assets/images/ -->
+      </article>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Lanang Arif Prabowo · Built with HTML, CSS &amp; JavaScript</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -32,21 +32,8 @@ document.addEventListener('keydown', e => {
 });
 
 // ---------- 2. ACTIVE NAV LINK ----------
-// Watches each section; when one fills the middle of the screen,
-// its menu link gets the "active" class
-const menuItems = document.querySelectorAll('.nav-links a');
-
-const sectionObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    const id = entry.target.id;
-    menuItems.forEach(a => {
-      a.classList.toggle('active', a.getAttribute('href') === '#' + id);
-    });
-  });
-}, { rootMargin: '-45% 0px -50% 0px' });   // a thin line across the middle of the screen
-
-document.querySelectorAll('main section[id]').forEach(s => sectionObserver.observe(s));
+// Done in HTML: every page puts aria-current="page" on its own menu link,
+// and the CSS styles that. No JavaScript needed.
 
 // ---------- 3. SCROLL REVEAL ----------
 const revealObserver = new IntersectionObserver(entries => {
@@ -91,28 +78,34 @@ const walkers = [
   ['turtle', 60, -20, 'left']
 ];
 
-document.getElementById('pets').innerHTML =
-  walkers.map(([name, dur, delay, dir]) => drawSprite(sprites[name], dir, dur, delay)).join('');
+// pets only live on the home page, so check the box exists first
+const petsBox = document.getElementById('pets');
+if (petsBox) {
+  petsBox.innerHTML =
+    walkers.map(([name, dur, delay, dir]) => drawSprite(sprites[name], dir, dur, delay)).join('');
+}
 
 // ---------- 5. SETTINGS GEAR (pets on/off, remembered) ----------
 const gear = document.getElementById('gear');
 const panel = document.getElementById('panel');
 const petsOn = document.getElementById('pets-on');
 
-gear.addEventListener('click', () => {
-  const open = panel.classList.toggle('open');
-  gear.setAttribute('aria-expanded', open);
-});
+if (gear) {   // the gear is only on the home page
+  gear.addEventListener('click', () => {
+    const open = panel.classList.toggle('open');
+    gear.setAttribute('aria-expanded', open);
+  });
 
-// (try/catch: some browsers block localStorage in private mode)
-let savedPets = null;
-try { savedPets = localStorage.getItem('pets'); } catch (e) {}
-if (savedPets === 'off') {
-  petsOn.checked = false;
-  document.body.classList.add('no-pets');
+  // (try/catch: some browsers block localStorage in private mode)
+  let savedPets = null;
+  try { savedPets = localStorage.getItem('pets'); } catch (e) {}
+  if (savedPets === 'off') {
+    petsOn.checked = false;
+    document.body.classList.add('no-pets');
+  }
+
+  petsOn.addEventListener('change', () => {
+    document.body.classList.toggle('no-pets', !petsOn.checked);
+    try { localStorage.setItem('pets', petsOn.checked ? 'on' : 'off'); } catch (e) {}
+  });
 }
-
-petsOn.addEventListener('change', () => {
-  document.body.classList.toggle('no-pets', !petsOn.checked);
-  try { localStorage.setItem('pets', petsOn.checked ? 'on' : 'off'); } catch (e) {}
-});
