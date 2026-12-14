@@ -26,39 +26,47 @@
     <section class="page" id="projects">
       <h2 class="reveal">Projects</h2>
 
-      <article class="project-card reveal">
-        <!-- TODO: add a screenshot, e.g. <img src="assets/images/inventaris.png" alt="Inventaris Hima Ilkom dashboard"> -->
-        <p class="date">November 2026</p>
-        <h3>Inventaris Hima Ilkom</h3>
-        <p class="tech">PHP · MySQL · HTML · CSS</p>
-        <p>A web-based inventory system for Hima Ilkom UNNES, built in a 4-person team to replace manual spreadsheet records.</p>
-        <ul>
-          <li>Designed a 13-table MySQL database with transactions to keep stock consistent across loans.</li>
-          <li>Implemented role-based access for three user levels plus a public loan-request catalog.</li>
-        </ul>
-        <!-- TODO: add "My role:" — which parts YOU built -->
-        <div class="card-links">
-          <a href="https://inventarishimailkom.rf.gd" target="_blank" rel="noopener">🌐 Live Site</a>
-          <a href="https://github.com/LAPERSSS" target="_blank" rel="noopener">💻 GitHub</a> <!-- TODO: link the exact repo -->
-        </div>
-      </article>
+      <!--
+        HOW TO ADD A PROJECT: copy one <a class="project-card">…</a> block,
+        paste it below the last one, then change href, img src, alt and the title.
+        Put the photo in assets/images/. The grid wraps to a new row by itself.
+      -->
+      <div class="project-grid">
 
-      <article class="project-card reveal">
-        <!-- TODO: add a screenshot, e.g. <img src="assets/images/food-health-check.png" alt="Food Health Check app"> -->
-        <p class="date">November 2025</p>
-        <h3>Food Health Check</h3>
-        <p class="tech">Python · scikit-learn · Pandas · NumPy · Streamlit</p>
-        <p>A Streamlit app, built in a 3-person team, that predicts how healthy a combination of ingredients is.</p>
-        <ul>
-          <li>Trained a Random Forest classifier (300 trees) on 7 nutrient features from 1,204 labeled Open Food Facts products, reaching ~89% accuracy under 5-fold cross-validation.</li>
-          <li>Users combine ingredients from a 9,000+ item USDA database to get a health prediction; demonstrated to a local food business.</li>
-        </ul>
-        <!-- TODO: add "My role:" — which parts YOU built -->
-        <div class="card-links">
-          <a href="https://github.com/LAPERSSS" target="_blank" rel="noopener">💻 GitHub</a> <!-- TODO: link the exact repo -->
-          <!-- TODO: add the Kompasiana article link: <a href="PASTE-LINK" target="_blank" rel="noopener">📰 Kompasiana</a> -->
-        </div>
-      </article>
+        <a class="project-card reveal" href="#"> <!-- TODO: link to the project page or repo -->
+          <div class="project-thumb">
+            <img src="assets/images/project-inventaris.jpg" alt="Inventaris Hima Ilkom" loading="lazy" onerror="this.hidden=true">
+          </div>
+          <h3>Inventaris Hima Ilkom</h3>
+        </a>
+
+        <a class="project-card reveal" href="#"> <!-- TODO: link to the project page or repo -->
+          <div class="project-thumb">
+            <img src="assets/images/project-foodhealth.jpg" alt="Food Health Check" loading="lazy" onerror="this.hidden=true">
+          </div>
+          <h3>Food Health Check</h3>
+        </a>
+
+      </div>
+
+      <!--
+        SAVED PROJECT DETAILS (from the CV), for detail pages later:
+
+        Inventaris Hima Ilkom (November 2026)
+        PHP · MySQL · HTML · CSS
+        A web-based inventory system for Hima Ilkom UNNES, built in a 4-person team to replace manual spreadsheet records.
+        - Designed a 13-table MySQL database with transactions to keep stock consistent across loans.
+        - Implemented role-based access for three user levels plus a public loan-request catalog.
+        Live: https://inventarishimailkom.rf.gd
+        TODO: My role, exact repo link
+
+        Food Health Check (November 2025)
+        Python · scikit-learn · Pandas · NumPy · Streamlit
+        A Streamlit app, built in a 3-person team, that predicts how healthy a combination of ingredients is.
+        - Trained a Random Forest classifier (300 trees) on 7 nutrient features from 1,204 labeled Open Food Facts products, reaching ~89% accuracy under 5-fold cross-validation.
+        - Users combine ingredients from a 9,000+ item USDA database to get a health prediction; demonstrated to a local food business.
+        TODO: My role, exact repo link, Kompasiana article link
+      -->
     </section>
 
   </main>
