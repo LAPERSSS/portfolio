@@ -90,10 +90,18 @@ section {
 .hero-buttons { display: flex; flex-wrap: wrap; gap: 1rem; }
 
 /* 4. NAVBAR */
-.navbar {
+/* placeholder for the navbar: reserves its height so the page doesn't jump
+   while js/main.js draws it. "sticky" lives here because the header is inside it. */
+#site-header {
   position: sticky;
   top: 0;
   z-index: 100;
+  min-height: var(--nav-h);
+}
+.noscript-nav { padding: 1rem 2rem; margin: 0; }
+
+.navbar {
+  position: relative;
   height: var(--nav-h);
   display: flex;
   justify-content: space-between;

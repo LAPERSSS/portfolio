@@ -1,12 +1,46 @@
 // =========================================================
 // Lanang Arif Prabowo — Portfolio scripts
-// 1. Mobile menu  2. Active nav link  3. Scroll reveal
-// 4. Pixel pets   5. Settings gear
+// 0. Shared layout (navbar + footer, written ONCE here)
+// 1. Mobile menu  3. Scroll reveal  4. Pixel pets  5. Settings gear
+// Loaded with <script defer> in the <head> of every page.
 // =========================================================
 
 // Tells the CSS that JavaScript is running (so hidden "reveal" items
 // stay visible if JS is ever turned off)
 document.documentElement.classList.add('js');
+
+// ---------- 0. SHARED LAYOUT ----------
+// To add, rename or remove a page, edit ONLY this list.
+// "id" must match <body data-page="..."> on that page.
+const pages = [
+  { id: 'home',       href: 'index.html',      label: '🏠 Home' },
+  { id: 'projects',   href: 'projects.html',   label: '🛠️ Projects' },
+  { id: 'experience', href: 'experience.html', label: '📚 Experience' },
+  { id: 'skills',     href: 'skills.html',     label: '⚡ Skills' },
+  { id: 'contact',    href: 'contact.html',    label: '✉️ Contact' }
+];
+
+const currentPage = document.body.dataset.page;
+
+const menuHTML = pages.map(p => `
+  <li><a href="${p.href}" ${p.id === currentPage ? 'aria-current="page"' : ''}>${p.label}</a></li>`
+).join('');
+
+document.getElementById('site-header').innerHTML = `
+  <header class="navbar">
+    <a href="index.html" class="logo">Lanang<span>.</span></a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+    <nav>
+      <ul class="nav-links" id="nav-links">${menuHTML}</ul>
+    </nav>
+  </header>`;
+
+document.getElementById('site-footer').innerHTML = `
+  <footer>
+    <p>© ${new Date().getFullYear()} Lanang Arif Prabowo · Built with HTML, CSS &amp; JavaScript</p>
+  </footer>`;
 
 // ---------- 1. MOBILE MENU ----------
 const menuToggle = document.querySelector('.menu-toggle');
@@ -31,9 +65,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') setMenu(false);
 });
 
-// ---------- 2. ACTIVE NAV LINK ----------
-// Done in HTML: every page puts aria-current="page" on its own menu link,
-// and the CSS styles that. No JavaScript needed.
+// (2. Active page highlight: done above, aria-current="page" in the menu)
 
 // ---------- 3. SCROLL REVEAL ----------
 const revealObserver = new IntersectionObserver(entries => {

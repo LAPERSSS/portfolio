@@ -11,28 +11,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <!-- defer: runs right after the page is read, before it shows, so the navbar appears with no jump -->
+  <script src="js/main.js" defer></script>
 </head>
-<body>
+<body data-page="contact">
 
-  <!-- HEADER: the same on every page. Only aria-current="page" moves. -->
-  <header class="navbar">
-    <a href="index.html" class="logo">Lanang<span>.</span></a>
-
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-      <span></span><span></span><span></span>
-    </button>
-
-    <nav>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="index.html">🏠 Home</a></li>
-        <li><a href="about.html">👋 About</a></li>
-        <li><a href="projects.html">🛠️ Projects</a></li>
-        <li><a href="experience.html">📚 Experience</a></li>
-        <li><a href="skills.html">⚡ Skills</a></li>
-        <li><a href="contact.html" aria-current="page">✉️ Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+  <!-- Navbar is drawn here by js/main.js (written once, used on every page) -->
+  <div id="site-header"></div>
+  <noscript><p class="noscript-nav"><a href="index.html">Home</a> · <a href="projects.html">Projects</a> · <a href="experience.html">Experience</a> · <a href="skills.html">Skills</a> · <a href="contact.html">Contact</a></p></noscript>
 
   <main>
 
@@ -49,10 +35,8 @@
 
   </main>
 
-  <footer>
-    <p>© 2026 Lanang Arif Prabowo · Built with HTML, CSS &amp; JavaScript</p>
-  </footer>
+  <!-- Footer is drawn here by js/main.js -->
+  <div id="site-footer"></div>
 
-  <script src="js/main.js"></script>
 </body>
 </html>
