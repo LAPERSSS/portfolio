@@ -327,6 +327,9 @@ body.no-pets .pets { display: none; }
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
+  display: grid;                   /* centres the arrow icon exactly */
+  place-items: center;
+  padding: 0;
   width: 44px;
   height: 44px;
   border-radius: 50%;
@@ -340,7 +343,8 @@ body.no-pets .pets { display: none; }
   box-shadow: 0 4px 0 var(--shadow);
 }
 .car-btn:hover { background: var(--accent); }
-.car-btn:disabled { opacity: 0.35; cursor: default; }
+.car-btn svg { display: block; }
+.car-btn:disabled { visibility: hidden; }   /* hide the arrow at the first / last photo */
 .car-prev { left: 0.75rem; }
 .car-next { right: 0.75rem; }
 
