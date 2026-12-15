@@ -35,7 +35,7 @@
         1. Copy one <button class="project-card"> block into .project-grid
            and give it a new data-detail="detail-yourproject".
         2. Copy one <dialog class="project-modal"> block below it and give it
-           the same id="detail-yourproject". Fill in the details.
+           the same id="detail-yourproject". Fill in the details and photos.
         The grid wraps to a new row by itself.
       -->
       <div class="project-grid">
@@ -59,7 +59,17 @@
       <!-- PROJECT DETAILS: each one opens as a pop-up when its card is clicked -->
       <dialog class="project-modal" id="detail-inventaris" aria-labelledby="title-inventaris">
         <button type="button" class="modal-close" aria-label="Close">✕</button>
-        <img class="modal-img" src="assets/images/sim.png" alt="Inventaris Hima Ilkom dashboard" onerror="this.hidden=true">
+        <!-- PHOTO CAROUSEL: add more photos by adding more <img> lines inside .carousel-track.
+             Arrows and dots appear by themselves when there are 2+ photos. -->
+        <div class="carousel" tabindex="0" aria-label="Inventaris Hima Ilkom screenshots">
+          <div class="carousel-track">
+            <img src="assets/images/sim.png" alt="Inventaris Hima Ilkom screenshot 1">
+            <!-- <img src="assets/images/sim-2.png" alt="Inventaris Hima Ilkom screenshot 2"> -->
+          </div>
+          <button type="button" class="car-btn car-prev" aria-label="Previous photo">‹</button>
+          <button type="button" class="car-btn car-next" aria-label="Next photo">›</button>
+          <div class="car-dots"></div>
+        </div>
         <div class="modal-body">
           <p class="date">November 2026 · Team of 4</p>
           <h3 id="title-inventaris">Inventaris Hima Ilkom</h3>
@@ -79,7 +89,17 @@
 
       <dialog class="project-modal" id="detail-foodhealth" aria-labelledby="title-foodhealth">
         <button type="button" class="modal-close" aria-label="Close">✕</button>
-        <img class="modal-img" src="assets/images/makan.png" alt="Food Health Check app" onerror="this.hidden=true">
+        <!-- PHOTO CAROUSEL: add more photos by adding more <img> lines inside .carousel-track.
+             Arrows and dots appear by themselves when there are 2+ photos. -->
+        <div class="carousel" tabindex="0" aria-label="Food Health Check screenshots">
+          <div class="carousel-track">
+            <img src="assets/images/makan.png" alt="Food Health Check screenshot 1">
+            <!-- <img src="assets/images/makan-2.png" alt="Food Health Check screenshot 2"> -->
+          </div>
+          <button type="button" class="car-btn car-prev" aria-label="Previous photo">‹</button>
+          <button type="button" class="car-btn car-next" aria-label="Next photo">›</button>
+          <div class="car-dots"></div>
+        </div>
         <div class="modal-body">
           <p class="date">November 2025 · Team of 3</p>
           <h3 id="title-foodhealth">Food Health Check</h3>

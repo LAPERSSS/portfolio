@@ -301,15 +301,73 @@ body.no-pets .pets { display: none; }
 .project-modal[open] { animation: pop 0.25s ease; }
 @keyframes pop { from { opacity: 0; transform: translateY(20px) scale(0.97); } }
 
-.modal-img {
-  display: block;
+/* photo carousel inside the pop-up: a native sideways scroller with snap */
+.carousel { position: relative; border-bottom: 2px solid var(--line); background: #2a2122; }
+.carousel:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;           /* hide scrollbar (Firefox) */
+}
+.carousel-track::-webkit-scrollbar { display: none; }   /* hide scrollbar (Chrome, Safari) */
+.carousel-track img {
+  flex: 0 0 100%;
+  min-width: 0;
   width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: 42vh;            /* leaves room for the text on laptops */
+  max-height: 42vh;                /* leaves room for the text on laptops */
   object-fit: cover;
   object-position: top left;
-  border-bottom: 2px solid var(--line);
+  scroll-snap-align: start;
 }
+
+.car-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid var(--shadow);
+  background: #fff;
+  color: #111;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--shadow);
+}
+.car-btn:hover { background: var(--accent); }
+.car-btn:disabled { opacity: 0.35; cursor: default; }
+.car-prev { left: 0.75rem; }
+.car-next { right: 0.75rem; }
+
+.car-dots {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 0.75rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.car-dots button {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border-radius: 999px;
+  border: 2px solid var(--shadow);
+  background: #fff;
+  cursor: pointer;
+  transition: width 0.2s, background 0.2s;
+}
+.car-dots button[aria-current="true"] { width: 28px; background: var(--accent); }
+
+/* only one photo: hide the arrows and dots */
+.carousel.single .car-btn,
+.carousel.single .car-dots { display: none; }
+
 .modal-body { padding: 1.5rem 1.75rem 2rem; }
 .modal-body h3 { font-size: 1.6rem; font-weight: 800; }
 

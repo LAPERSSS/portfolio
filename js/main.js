@@ -185,6 +185,61 @@ function initProjectModals() {
   });
 }
 
+// ---------- 6c. PHOTO CAROUSELS (inside the project pop-ups) ----------
+function initCarousels() {
+  document.querySelectorAll('.carousel').forEach(carousel => {
+    const track = carousel.querySelector('.carousel-track');
+    const prev = carousel.querySelector('.car-prev');
+    const next = carousel.querySelector('.car-next');
+    const dotsBox = carousel.querySelector('.car-dots');
+
+    const slides = () => [...track.querySelectorAll('img')];
+    const current = () => Math.round(track.scrollLeft / (track.clientWidth || 1));
+    const goTo = i => track.scrollTo({ left: i * track.clientWidth });
+
+    // draw one dot per photo, and hide controls if there's only one photo
+    function build() {
+      const count = slides().length;
+      carousel.classList.toggle('single', count < 2);
+      dotsBox.innerHTML = slides().map((_, i) =>
+        `<button type="button" aria-label="Photo ${i + 1}"></button>`).join('');
+      dotsBox.querySelectorAll('button').forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
+      update();
+    }
+
+    // highlight the current dot, disable arrows at the ends
+    function update() {
+      const i = current();
+      dotsBox.querySelectorAll('button').forEach((dot, n) => dot.setAttribute('aria-current', n === i));
+      prev.disabled = i === 0;
+      next.disabled = i >= slides().length - 1;
+    }
+
+    prev.addEventListener('click', () => goTo(current() - 1));
+    next.addEventListener('click', () => goTo(current() + 1));
+    track.addEventListener('scroll', update, { passive: true });   // swipe on phones
+    carousel.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') goTo(current() - 1);
+      if (e.key === 'ArrowRight') goTo(current() + 1);
+    });
+
+    // a photo file that doesn't exist is removed, so no broken image shows
+    slides().forEach(img => {
+      if (img.complete && img.naturalWidth === 0) img.remove();   // failed before this ran
+      else img.addEventListener('error', () => { img.remove(); build(); });
+    });
+
+    // each time the pop-up opens, start again from the first photo
+    const modal = carousel.closest('dialog');
+    if (modal) modal.addEventListener('toggle', () => {
+      if (modal.open) { track.scrollTo({ left: 0, behavior: 'instant' }); update(); }
+    });
+
+    build();
+  });
+
+}
+
 // ---------- 7. RUN EVERYTHING THAT LIVES INSIDE <main> ----------
 function initPage() {
   setActiveLink();
@@ -192,6 +247,7 @@ function initPage() {
   initPets();
   initGear();
   initProjectModals();
+  initCarousels();
 }
 initPage();   // first load
 
