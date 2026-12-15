@@ -166,12 +166,32 @@ function initGear() {
   });
 }
 
+// ---------- 6b. PROJECT DETAIL POP-UPS (projects page only) ----------
+// Each card has data-detail="..." = the id of its <dialog>
+function initProjectModals() {
+  document.querySelectorAll('.project-card[data-detail]').forEach(card => {
+    const modal = document.getElementById(card.dataset.detail);
+    if (!modal) return;
+    card.addEventListener('click', () => modal.showModal());
+  });
+
+  document.querySelectorAll('.project-modal').forEach(modal => {
+    modal.querySelector('.modal-close').addEventListener('click', () => modal.close());
+    // click on the dark area outside the box closes it too
+    modal.addEventListener('click', e => {
+      if (e.target === modal) modal.close();
+    });
+    // (Esc closes a <dialog> by itself, no code needed)
+  });
+}
+
 // ---------- 7. RUN EVERYTHING THAT LIVES INSIDE <main> ----------
 function initPage() {
   setActiveLink();
   initReveal();
   initPets();
   initGear();
+  initProjectModals();
 }
 initPage();   // first load
 

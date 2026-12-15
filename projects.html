@@ -31,46 +31,72 @@
       <h2 class="reveal">Projects</h2>
 
       <!--
-        HOW TO ADD A PROJECT: copy one <a class="project-card">…</a> block,
-        paste it below the last one, then change href, img src, alt and the title.
-        Put the photo in assets/images/. The grid wraps to a new row by itself.
+        HOW TO ADD A PROJECT (2 steps):
+        1. Copy one <button class="project-card"> block into .project-grid
+           and give it a new data-detail="detail-yourproject".
+        2. Copy one <dialog class="project-modal"> block below it and give it
+           the same id="detail-yourproject". Fill in the details.
+        The grid wraps to a new row by itself.
       -->
       <div class="project-grid">
 
-        <a class="project-card reveal" href="#"> <!-- TODO: link to the project page or repo -->
+        <button type="button" class="project-card reveal" data-detail="detail-inventaris">
           <div class="project-thumb">
             <img src="assets/images/sim.png" alt="Inventaris Hima Ilkom" loading="lazy" onerror="this.hidden=true">
           </div>
           <h3>Inventaris Hima Ilkom</h3>
-        </a>
+        </button>
 
-        <a class="project-card reveal" href="#"> <!-- TODO: link to the project page or repo -->
+        <button type="button" class="project-card reveal" data-detail="detail-foodhealth">
           <div class="project-thumb">
             <img src="assets/images/makan.png" alt="Food Health Check" loading="lazy" onerror="this.hidden=true">
           </div>
           <h3>Food Health Check</h3>
-        </a>
+        </button>
 
       </div>
 
-      <!--
-        SAVED PROJECT DETAILS (from the CV), for detail pages later:
+      <!-- PROJECT DETAILS: each one opens as a pop-up when its card is clicked -->
+      <dialog class="project-modal" id="detail-inventaris" aria-labelledby="title-inventaris">
+        <button type="button" class="modal-close" aria-label="Close">✕</button>
+        <img class="modal-img" src="assets/images/sim.png" alt="Inventaris Hima Ilkom dashboard" onerror="this.hidden=true">
+        <div class="modal-body">
+          <p class="date">November 2026 · Team of 4</p>
+          <h3 id="title-inventaris">Inventaris Hima Ilkom</h3>
+          <ul class="tags"><li>PHP</li><li>MySQL</li><li>HTML</li><li>CSS</li></ul>
+          <p>A web-based inventory system for Hima Ilkom UNNES, built to replace manual spreadsheet records.</p>
+          <ul class="points">
+            <li>Designed a 13-table MySQL database with transactions to keep stock consistent across loans.</li>
+            <li>Implemented role-based access for three user levels plus a public loan-request catalog.</li>
+          </ul>
+          <!-- TODO: add <p><strong>My role:</strong> ...</p> — which parts YOU built -->
+          <div class="modal-links">
+            <a href="https://inventarishimailkom.rf.gd" target="_blank" rel="noopener" class="btn btn-primary">🌐 Live Site</a>
+            <a href="https://github.com/LAPERSSS" target="_blank" rel="noopener" class="btn btn-secondary">💻 GitHub</a> <!-- TODO: link the exact repo -->
+          </div>
+        </div>
+      </dialog>
 
-        Inventaris Hima Ilkom (November 2026)
-        PHP · MySQL · HTML · CSS
-        A web-based inventory system for Hima Ilkom UNNES, built in a 4-person team to replace manual spreadsheet records.
-        - Designed a 13-table MySQL database with transactions to keep stock consistent across loans.
-        - Implemented role-based access for three user levels plus a public loan-request catalog.
-        Live: https://inventarishimailkom.rf.gd
-        TODO: My role, exact repo link
-
-        Food Health Check (November 2025)
-        Python · scikit-learn · Pandas · NumPy · Streamlit
-        A Streamlit app, built in a 3-person team, that predicts how healthy a combination of ingredients is.
-        - Trained a Random Forest classifier (300 trees) on 7 nutrient features from 1,204 labeled Open Food Facts products, reaching ~89% accuracy under 5-fold cross-validation.
-        - Users combine ingredients from a 9,000+ item USDA database to get a health prediction; demonstrated to a local food business.
-        TODO: My role, exact repo link, Kompasiana article link
-      -->
+      <dialog class="project-modal" id="detail-foodhealth" aria-labelledby="title-foodhealth">
+        <button type="button" class="modal-close" aria-label="Close">✕</button>
+        <img class="modal-img" src="assets/images/makan.png" alt="Food Health Check app" onerror="this.hidden=true">
+        <div class="modal-body">
+          <p class="date">November 2025 · Team of 3</p>
+          <h3 id="title-foodhealth">Food Health Check</h3>
+          <ul class="tags"><li>Python</li><li>scikit-learn</li><li>Pandas</li><li>NumPy</li><li>Streamlit</li></ul>
+          <p>A Streamlit app that predicts how healthy a combination of ingredients is.</p>
+          <ul class="points">
+            <li>Trained a Random Forest classifier (300 trees) on 7 nutrient features from 1,204 labeled Open Food Facts products, reaching ~89% accuracy under 5-fold cross-validation.</li>
+            <li>Users combine ingredients from a 9,000+ item USDA database to get a health prediction.</li>
+            <li>Demonstrated the app to a local food business.</li>
+          </ul>
+          <!-- TODO: add <p><strong>My role:</strong> ...</p> — which parts YOU built -->
+          <div class="modal-links">
+            <a href="https://github.com/LAPERSSS" target="_blank" rel="noopener" class="btn btn-secondary">💻 GitHub</a> <!-- TODO: link the exact repo -->
+            <!-- TODO: add the Kompasiana article: <a href="PASTE-LINK" target="_blank" rel="noopener" class="btn btn-secondary">📰 Kompasiana</a> -->
+          </div>
+        </div>
+      </dialog>
     </section>
 
   </main>
