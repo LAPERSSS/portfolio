@@ -44,6 +44,7 @@
           <div class="project-thumb">
             <img src="assets/images/sim.png" alt="Inventaris Hima Ilkom" loading="lazy" onerror="this.hidden=true">
           </div>
+          <p class="card-cat">🌐 Web Development</p>
           <h3>Inventaris Hima Ilkom</h3>
         </button>
 
@@ -51,7 +52,40 @@
           <div class="project-thumb">
             <img src="assets/images/makan.png" alt="Food Health Check" loading="lazy" onerror="this.hidden=true">
           </div>
+          <p class="card-cat">🤖 Machine Learning</p>
           <h3>Food Health Check</h3>
+        </button>
+
+        <button type="button" class="project-card reveal" data-detail="detail-dosengaib">
+          <div class="project-thumb">
+            <img src="assets/images/dosen-ghaib-1.jpg" alt="Dosen Ghaib" loading="lazy" onerror="this.hidden=true">
+          </div>
+          <p class="card-cat">🎮 Game Development</p>
+          <h3>Dosen Ghaib</h3>
+        </button>
+
+        <button type="button" class="project-card reveal" data-detail="detail-katering">
+          <div class="project-thumb">
+            <img src="assets/images/katering-1.jpg" alt="Katering Dapur Ibu" loading="lazy" onerror="this.hidden=true">
+          </div>
+          <p class="card-cat">🌐 Web Development</p>
+          <h3>Katering Dapur Ibu</h3>
+        </button>
+
+        <button type="button" class="project-card reveal" data-detail="detail-sekalipakai">
+          <div class="project-thumb">
+            <img src="assets/images/sekali-pakai-1.jpg" alt="Sekali Pakai (short film)" loading="lazy" onerror="this.hidden=true">
+          </div>
+          <p class="card-cat">🎬 Multimedia</p>
+          <h3>Sekali Pakai (short film)</h3>
+        </button>
+
+        <button type="button" class="project-card reveal" data-detail="detail-skripsi">
+          <div class="project-thumb">
+            <img src="assets/images/skripsi-cover.jpg" alt="Movie Recommender (thesis proposal)" loading="lazy" class="fit" onerror="this.hidden=true">
+          </div>
+          <p class="card-cat">📄 Research</p>
+          <h3>Movie Recommender (thesis proposal)</h3>
         </button>
 
       </div>
@@ -64,7 +98,6 @@
         <div class="carousel" tabindex="0" aria-label="Inventaris Hima Ilkom screenshots">
           <div class="carousel-track">
             <img src="assets/images/sim.png" alt="Inventaris Hima Ilkom screenshot 1">
-            <img src="assets/images/sim2.png" alt="Inventaris Hima Ilkom screenshot 2">
             <!-- <img src="assets/images/sim-2.png" alt="Inventaris Hima Ilkom screenshot 2"> -->
           </div>
           <button type="button" class="car-btn car-prev" aria-label="Previous photo">‹</button>
@@ -118,6 +151,115 @@
           </div>
         </div>
       </dialog>
+
+      <dialog class="project-modal" id="detail-dosengaib" aria-labelledby="title-dosengaib">
+        <button type="button" class="modal-close" aria-label="Close">✕</button>
+        <div class="carousel" tabindex="0" aria-label="Dosen Ghaib photos">
+          <div class="carousel-track">
+            <img src="assets/images/dosen-ghaib-1.jpg" alt="Dosen Ghaib title screen">
+            <img src="assets/images/dosen-ghaib-2.jpg" alt="Corridor with the anxiety mechanic">
+            <img src="assets/images/dosen-ghaib-3.jpg" alt="Breathing prompt in the corridor">
+            <img src="assets/images/dosen-ghaib-4.jpg" alt="Inventory screen">
+          </div>
+          <button type="button" class="car-btn car-prev" aria-label="Previous photo">‹</button>
+          <button type="button" class="car-btn car-next" aria-label="Next photo">›</button>
+          <div class="car-dots"></div>
+        </div>
+        <div class="modal-body">
+          <p class="date">Computer Graphics final project · Team of 3</p>
+          <!-- TODO: add the month/year to the line above -->
+          <h3 id="title-dosengaib">Dosen Ghaib</h3>
+          <ul class="tags"><li>Unity</li><li>Game development</li><li>SDG 3</li></ul>
+          <p>A psychological horror game that lets the player feel what someone who is bullied relentlessly goes through, raising awareness of mental health (SDG 3).</p>
+          <h4 class="role-title">My part</h4>
+          <ul class="points">
+            <li>Anxiety mechanic with post-processing effects</li>
+            <li>Inventory mechanic</li>
+            <li>Puzzles</li>
+          </ul>
+          <!-- TODO (optional): add links, e.g. <div class="modal-links"><a href="PASTE-LINK" target="_blank" rel="noopener" class="btn btn-secondary">💻 GitHub</a></div> -->
+        </div>
+      </dialog>
+
+      <dialog class="project-modal" id="detail-katering" aria-labelledby="title-katering">
+        <button type="button" class="modal-close" aria-label="Close">✕</button>
+        <div class="carousel" tabindex="0" aria-label="Katering Dapur Ibu photos">
+          <div class="carousel-track">
+            <img src="assets/images/katering-1.jpg" alt="Login page">
+            <img src="assets/images/katering-2.jpg" alt="Raw ingredients list">
+            <img src="assets/images/katering-3.jpg" alt="Ingredient stock with minimum-stock status">
+            <img src="assets/images/katering-4.jpg" alt="Cost per menu (HPP) report">
+          </div>
+          <button type="button" class="car-btn car-prev" aria-label="Previous photo">‹</button>
+          <button type="button" class="car-btn car-next" aria-label="Next photo">›</button>
+          <div class="car-dots"></div>
+        </div>
+        <div class="modal-body">
+          <p class="date">Web Programming final project · Team of 7</p>
+          <!-- TODO: add the month/year to the line above -->
+          <h3 id="title-katering">Katering Dapur Ibu</h3>
+          <ul class="tags"><li>Web app</li><li>Database</li></ul>
+          <p>A web app that helps a catering business run its production, with records for ingredients, recipes, production output and more.</p>
+          <h4 class="role-title">My part</h4>
+          <ul class="points">
+            <li>Stock system</li>
+            <li>Cost of goods (HPP) system</li>
+            <li>Database</li>
+          </ul>
+          <!-- TODO (optional): add links, e.g. <div class="modal-links"><a href="PASTE-LINK" target="_blank" rel="noopener" class="btn btn-secondary">💻 GitHub</a></div> -->
+        </div>
+      </dialog>
+
+      <dialog class="project-modal" id="detail-sekalipakai" aria-labelledby="title-sekalipakai">
+        <button type="button" class="modal-close" aria-label="Close">✕</button>
+        <div class="carousel" tabindex="0" aria-label="Sekali Pakai (short film) photos">
+          <div class="carousel-track">
+            <img src="assets/images/sekali-pakai-1.jpg" alt="Sekali Pakai title card">
+            <img src="assets/images/sekali-pakai-2.jpg" alt="Scene from the film">
+            <img src="assets/images/sekali-pakai-poster.jpg" alt="Sekali Pakai film poster" class="fit">
+          </div>
+          <button type="button" class="car-btn car-prev" aria-label="Previous photo">‹</button>
+          <button type="button" class="car-btn car-next" aria-label="Next photo">›</button>
+          <div class="car-dots"></div>
+        </div>
+        <div class="modal-body">
+          <p class="date">Multimedia Engineering project · 2026 · Team of 6</p>
+          <h3 id="title-sekalipakai">Sekali Pakai (short film)</h3>
+          <ul class="tags"><li>Short film</li><li>Comedy-horror</li><li>Poster design</li><li>SDG 12</li></ul>
+          <p>A short comedy-horror film about single-use plastic waste (SDG 12): three students who litter are haunted by their own trash, which always comes back wherever they throw it. Tagline: “Tidak ada tempat bernama ‘buang’.”</p>
+          <h4 class="role-title">My part</h4>
+          <ul class="points">
+            <li>Actor (one of the three main characters)</li>
+            <li>Designed the film poster</li>
+          </ul>
+          <!-- TODO (optional): add links, e.g. <div class="modal-links"><a href="PASTE-LINK" target="_blank" rel="noopener" class="btn btn-secondary">💻 GitHub</a></div> -->
+        </div>
+      </dialog>
+
+      <dialog class="project-modal" id="detail-skripsi" aria-labelledby="title-skripsi">
+        <button type="button" class="modal-close" aria-label="Close">✕</button>
+        <div class="carousel" tabindex="0" aria-label="Movie Recommender (thesis proposal) photos">
+          <div class="carousel-track">
+            <img src="assets/images/skripsi-cover.jpg" alt="Thesis proposal cover" class="fit">
+          </div>
+          <button type="button" class="car-btn car-prev" aria-label="Previous photo">‹</button>
+          <button type="button" class="car-btn car-next" aria-label="Next photo">›</button>
+          <div class="car-dots"></div>
+        </div>
+        <div class="modal-body">
+          <p class="date">Undergraduate thesis proposal · 2026</p>
+          <h3 id="title-skripsi">Movie Recommender (thesis proposal)</h3>
+          <ul class="tags"><li>Machine learning</li><li>Recommender system</li><li>NCF</li><li>MovieLens 1M</li></ul>
+          <p>Thesis proposal: a hybrid movie recommender system using Neural Collaborative Filtering with Ridge meta-stacking. Approved by my supervisor for the proposal seminar.</p>
+          <ul class="points">
+            <li>Builds rating prediction models with GMF, MLP and NeuMF in the Neural Collaborative Filtering framework, on the MovieLens 1M dataset.</li>
+            <li>Combines their predictions with Ridge Regression as a meta-learner, trained on meta-features from data not used to train the base models.</li>
+            <li>Compares the stacked model against each base model using RMSE and MAE on the same test data.</li>
+          </ul>
+          <!-- TODO (optional): add links, e.g. <div class="modal-links"><a href="PASTE-LINK" target="_blank" rel="noopener" class="btn btn-secondary">💻 GitHub</a></div> -->
+        </div>
+      </dialog>
+
     </section>
 
   </main>

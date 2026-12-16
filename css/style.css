@@ -253,7 +253,17 @@ body.no-pets .pets { display: none; }
   border-color: var(--accent);
   text-decoration: none;
 }
-.project-card h3 { margin: 0; padding: 1.1rem 1.4rem; }
+.project-card h3 { margin: 0; padding: 0.2rem 1.4rem 1.1rem; }
+
+/* category label above the card title */
+.card-cat {
+  margin: 0;
+  padding: 1rem 1.4rem 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
 .project-card:hover h3 { color: var(--accent); }
 
 /* photo area: 16:9, shows a placeholder until the image file exists */
@@ -323,6 +333,10 @@ body.no-pets .pets { display: none; }
   scroll-snap-align: start;
 }
 
+/* .fit = show the whole picture (posters, documents) instead of cropping it */
+.carousel-track img.fit,
+.project-thumb img.fit { object-fit: contain; object-position: center; background: #2a2122; }
+
 .car-btn {
   position: absolute;
   top: 50%;
@@ -384,6 +398,7 @@ body.no-pets .pets { display: none; }
   font-size: 0.8rem;
   font-weight: 700;
 }
+.role-title { font-size: 1rem; font-weight: 800; color: var(--accent); margin-bottom: 0.4rem; }
 .points { padding-left: 1.2rem; margin-bottom: 1.5rem; color: var(--text-muted); }
 .points li { margin-bottom: 0.4rem; }
 .modal-links { display: flex; flex-wrap: wrap; gap: 1rem; }
